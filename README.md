@@ -1,14 +1,14 @@
 # profiling system noise on leonardo
 
 ## intro
-Looking at system OS noise on the Leonardo cluster. from León et al; "Breaking the System Noise Barrier at Exascale"; SC '25.
+Looking at system OS noise on the Leonardo cluster. Based on León et al; ["Breaking the System Noise Barrier at Exascale"](https://doi.org/10.1145/3712285.3759793); SC '25 [1].
 
 based on the work from the paper, 2 tests were conducted :
 1) FWQ ( fixed work quanta) on one node: every core times the same small piece of work over and over. Anything extra is noise. ( available at https://github.com/LLNL/system-noise) 
 3) `allreduce/allreduce.cpp` on 1 to 64 nodes: times every 8 byte `MPI_Allreduce` on rank 0 ( since one late core delays everyone, clock can run on only one rank) 
 
 
-Setup: dcgp nodes ( 112 cores; 8 numa regions); openmpi 4.1.6; one pinned rank per core. Either 112 ranks per node; or 104 with the last core of every numa region left free for the OS. 3 runs each ( 2 only on 64 nodes because I wanted to not burn compute hours for a little experiment ).
+Setup: dcgp nodes ( 112 cores; 8 numa regions); openmpi 4.1.6; one pinned rank per core. Either 112 ranks per node; or 104 with the last core of every numa region left free for the OS. 3 runs each ( 2 only on 64 nodes because I wanted to not burn compute hours for a little experiment ).[^1]
 
 ## 1. one node: fwq
 
@@ -104,3 +104,8 @@ I also took an fft to see if the noise repeats:
 - top: fwq on one node. Peaks at 1000 Hz and its multiples; thats the kernel timer.
 - 32 and 64 nodes:Peaks at around 14 and 16 hertz. No idea what it is.
 - 16 nodes only has small peaks; but they do repeat.
+
+## references
+[1] Edgar A. León, Joseph Glenski, Mark Stock, Kim McMahon, William Loewe, Clark Snyder, Larry Kaplan, Srinath Vadlamani, Timothy I. Mattox, Trent D'Hooge, Brian Behlendorf, Nathan Hanford, Ramesh Pankajakshan, and Matthew L. Leininger. 2025. Breaking the System Noise Barrier at Exascale. In *The International Conference for High Performance Computing, Networking, Storage and Analysis (SC '25)*, November 16–21, 2025, St Louis, MO, USA. ACM, New York, NY, USA, 26 pages. https://doi.org/10.1145/3712285.3759793
+
+[^1]: Claude was used to generate plots and analyze data.
