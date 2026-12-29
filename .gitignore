@@ -1,2 +1,4 @@
 allreduce/analyze.py
 allreduce/run.sbatch
+allreduce/run-N*.sbatch
+allreduce/results-*/
