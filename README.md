@@ -108,4 +108,4 @@ I also took an fft to see if the noise repeats:
 ## references
 [1] Edgar A. León, Joseph Glenski, Mark Stock, Kim McMahon, William Loewe, Clark Snyder, Larry Kaplan, Srinath Vadlamani, Timothy I. Mattox, Trent D'Hooge, Brian Behlendorf, Nathan Hanford, Ramesh Pankajakshan, and Matthew L. Leininger. 2025. Breaking the System Noise Barrier at Exascale. In *The International Conference for High Performance Computing, Networking, Storage and Analysis (SC '25)*, November 16–21, 2025, St Louis, MO, USA. ACM, New York, NY, USA, 26 pages. https://doi.org/10.1145/3712285.3759793
 
-[^1]: Claude was used to generate plots and analyze data.
+[^1]: Claude was used to generate the plots. 
